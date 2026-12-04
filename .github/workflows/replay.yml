@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Bootstrap Lean and resolve dependencies
+      - name: Bootstrap Lean and validate locked dependencies
         run: bash scripts/bootstrap_lean_ci.sh
 
       - name: Fetch Mathlib build cache
@@ -31,6 +31,7 @@ jobs:
         run: |
           lake build MathBuild
           test -s .lake/build/lib/lean/MathBuild/IrrationalSqrt2.olean
+          git diff --exit-code HEAD -- lean-toolchain lakefile.lean lake-manifest.json
 
       - name: Generate build receipt for current build
         run: |

@@ -14,12 +14,10 @@ export PATH="$HOME/.elan/bin:$PATH"
 printf '%s\n' "$HOME/.elan/bin" >> "$GITHUB_PATH"
 lean --version
 lake --version
-# Resolve only when a committed manifest is not yet available.
-if [[ ! -f lake-manifest.json ]]; then
-  lake update
-fi
-git diff --exit-code -- lean-toolchain lakefile.lean
+# Verification consumes the committed lock; dependency updates are separate reviewable changes.
+git ls-files --error-unmatch lake-manifest.json >/dev/null
 test -s lake-manifest.json
+git diff --exit-code HEAD -- lean-toolchain lakefile.lean lake-manifest.json
 python3 - <<'PY'
 import json
 import re

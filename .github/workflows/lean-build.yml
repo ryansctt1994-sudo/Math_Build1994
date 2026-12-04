@@ -23,7 +23,7 @@ jobs:
       - name: Repository self-check
         run: python3 scripts/check_repo.py
 
-      - name: Bootstrap Lean and resolve dependencies
+      - name: Bootstrap Lean and validate locked dependencies
         run: bash scripts/bootstrap_lean_ci.sh
 
       - name: Retain Lake dependency manifest
@@ -40,3 +40,4 @@ jobs:
         run: |
           lake build MathBuild
           test -s .lake/build/lib/lean/MathBuild/IrrationalSqrt2.olean
+          git diff --exit-code HEAD -- lean-toolchain lakefile.lean lake-manifest.json
