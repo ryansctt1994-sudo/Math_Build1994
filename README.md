@@ -62,3 +62,7 @@ lake build MathBuild
 ```
 
 No claim, title, or handoff text overrides the build result.
+
+## CMA Assurance Kernel
+
+The [CMA workspace](CMA/README.md) contains the receipt contract, conformance vectors, and commit-pinned research adapters. Its conformance workflow runs alongside the Lean build.
