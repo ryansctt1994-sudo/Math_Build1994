@@ -10,3 +10,32 @@ jobs:
       - name: Run CMA conformance tests
         working-directory: CMA
         run: python3 -m unittest discover -s tests -v
+      - name: Run historical-fixture harness unit tests
+        working-directory: CMA/adversarial
+        run: python3 -m unittest discover -s tests -v
+  assurance-lab-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ryansctt1994-sudo/Assurance-Lab
+          ref: 01ccc917e6fe9184e06ea1488983b4a0092d5812
+          persist-credentials: false
+      - name: Run pinned upstream quick snapshot campaign
+        run: |
+          test "$(git rev-parse HEAD)" = 01ccc917e6fe9184e06ea1488983b4a0092d5812
+          python3 -m assurance_lab --out results-quick.md --workers 2 --start-method spawn
+          grep -Fq 'Execution: **snapshot**' results-quick.md
+          grep -Fq 'Snapshot bytes = git objects: **yes**' results-quick.md
+          grep -Fq 'outside executed tree: **none**' results-quick.md
+          grep -Fq 'Executed source re-hashed at end: **unchanged**' results-quick.md
+          grep -Eq '^Non-compensating gate over all [1-9][0-9]* obligations and provenance: \*\*all PASS\*\*$' results-quick.md
+          git diff --exit-code HEAD -- assurance_lab
+      - name: Retain candidate report (not an authorization receipt)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: assurance-lab-quick-candidate
+          path: results-quick.md
+          if-no-files-found: warn

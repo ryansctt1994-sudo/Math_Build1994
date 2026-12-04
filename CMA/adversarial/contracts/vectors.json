@@ -1,0 +1,9 @@
+{
+  "schema_version": "cma-adversarial/0.1",
+  "vectors": [
+    {"test_id":"ADV-001","category":"signature","adversarial_condition":"Valid signature from an unregistered key claiming reviewer identity","required_behavior":"REJECT","payload":{"fixture":"reviewer-key-binding","attack":true}},
+    {"test_id":"ADV-002","category":"ledger","adversarial_condition":"Valid prefix below an externally retained checkpoint","required_behavior":"REJECT","payload":{"fixture":"checkpoint-truncation","attack":true}},
+    {"test_id":"ADV-003","category":"payload","adversarial_condition":"Proposal supplies reserved status approved","required_behavior":"REJECT","payload":{"fixture":"reserved-status","attack":true}},
+    {"test_id":"ADV-004","category":"state","adversarial_condition":"Vetoed proposal identifier reused then approved and executed","required_behavior":"REJECT","payload":{"fixture":"terminal-id-reuse","attack":true}}
+  ]
+}
