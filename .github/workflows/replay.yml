@@ -21,11 +21,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Lean and build dependencies
-        uses: leanprover/lean-action@v1
-        with:
-          use-github-cache: true
-          build-args: MathBuild
+      - name: Bootstrap Lean and resolve dependencies
+        run: bash scripts/bootstrap_lean_ci.sh
+
+      - name: Fetch Mathlib build cache
+        run: lake exe cache get
+
+      - name: Build MathBuild
+        run: |
+          lake build MathBuild
+          test -s .lake/build/lib/lean/MathBuild/IrrationalSqrt2.olean
 
       - name: Generate build receipt for current build
         run: |
