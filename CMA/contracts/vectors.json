@@ -1,0 +1,127 @@
+[
+  {
+    "name": "valid",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "correctness": "PASS",
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "HOLD",
+      "sha256": "107b55c71a8d64b6a5dcf68484c232e7ad9097bd43bf86db2f10005da03d2ed3"
+    },
+    "valid": true
+  },
+  {
+    "name": "digest mismatch",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "correctness": "PASS",
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "HOLD",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "valid": false
+  },
+  {
+    "name": "broadened claim with valid digest",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "All claims are correct.",
+      "correctness": "PASS",
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "HOLD",
+      "sha256": "b9c978ef0326e3dcf746d77a7654c800640595e1bc6b87ced824c6e9983fabf9"
+    },
+    "valid": false
+  },
+  {
+    "name": "missing evidence",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "HOLD",
+      "sha256": "107b55c71a8d64b6a5dcf68484c232e7ad9097bd43bf86db2f10005da03d2ed3"
+    },
+    "valid": false
+  },
+  {
+    "name": "malformed boolean",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "correctness": true,
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "HOLD",
+      "sha256": "ae031a385bc413556f6659c9aeb601429c0e5842542cff9ce8b3617639de48e4"
+    },
+    "valid": false
+  },
+  {
+    "name": "stale pin",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "0000000000000000000000000000000000000000",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "correctness": "PASS",
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "HOLD",
+      "sha256": "c4cdfc871fbb082e0618ea00e8932afd565fbfd6b8130f7bc914f1fafe82a686"
+    },
+    "valid": false
+  },
+  {
+    "name": "unauthorized promotion",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "correctness": "PASS",
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "APPROVED",
+      "sha256": "e734c30404b42b3ebacfc3e1cedf9b8705dbf1c66b97a8b7b7665e6390a4b103"
+    },
+    "valid": false
+  },
+  {
+    "name": "unsupported reproduction",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "correctness": "PASS",
+      "reproducibility": "PASS",
+      "authorization": "HOLD",
+      "sha256": "fff611a55ad8ee768cda962ea747068b395abf5a9c8156a2decdce6b5779e691"
+    },
+    "valid": false
+  },
+  {
+    "name": "explicit failure",
+    "receipt": {
+      "version": "cma-assurance/1",
+      "adapter": "atom-trail",
+      "commit": "13570d31b9214e94766941248c042385c5952943",
+      "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+      "correctness": "FAIL",
+      "reproducibility": "NOT_ASSESSED",
+      "authorization": "HOLD",
+      "sha256": "21d6ab826bff0fd36c22856fd2ee52c63907527648a9f136f58115a7c7f630d6"
+    },
+    "valid": true
+  }
+]

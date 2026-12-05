@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object", "additionalProperties":false,
+  "required":["schema_version","vectors"],
+  "properties":{
+    "schema_version":{"const":"cma-adversarial/0.1"},
+    "vectors":{"type":"array","minItems":1,"maxItems":64,"items":{
+      "type":"object","additionalProperties":false,
+      "required":["test_id","category","adversarial_condition","required_behavior","payload"],
+      "properties":{
+        "test_id":{"type":"string","pattern":"^ADV-[0-9]{3}$"},
+        "category":{"enum":["signature","ledger","payload","state","policy","execution","dependency"]},
+        "adversarial_condition":{"type":"string","minLength":1,"maxLength":512},
+        "required_behavior":{"enum":["REJECT","BLOCKED","INVALID","NONZERO_EXIT","INTEGRITY_ONLY"]},
+        "payload":{"type":"object","additionalProperties":false,"required":["fixture","attack"],"properties":{"fixture":{"enum":["reviewer-key-binding","checkpoint-truncation","reserved-status","terminal-id-reuse"]},"attack":{"const":true}}}
+      }
+    }}
+  }
+}

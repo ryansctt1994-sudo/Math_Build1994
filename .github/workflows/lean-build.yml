@@ -11,21 +11,33 @@ jobs:
     name: Build MathBuild
     runs-on: ubuntu-latest
 
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Lean
-        uses: leanprover/lean-action@v1
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          use-github-cache: true
-          auto-config: false
+          persist-credentials: false
 
       - name: Repository self-check
-        run: python scripts/check_repo.py
+        run: python3 scripts/check_repo.py
 
-      - name: Update Lake dependencies
-        run: lake update
+      - name: Bootstrap Lean and validate locked dependencies
+        run: bash scripts/bootstrap_lean_ci.sh
+
+      - name: Retain Lake dependency manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: lake-manifest
+          path: lake-manifest.json
+          if-no-files-found: error
+
+      - name: Fetch Mathlib build cache
+        run: lake exe cache get
 
       - name: Build MathBuild
-        run: lake build MathBuild
+        run: |
+          lake build MathBuild
+          test -s .lake/build/lib/lean/MathBuild/IrrationalSqrt2.olean
+          git diff --exit-code HEAD -- lean-toolchain lakefile.lean lake-manifest.json

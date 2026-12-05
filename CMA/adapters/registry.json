@@ -1,0 +1,16 @@
+{
+  "sacredgeocore": {
+    "repository": "https://github.com/ryansctt1994-sudo/SacredGeoCore",
+    "commit": "09b42844a57972014da17e1814c4adf2d14f26e3",
+    "claim": "The committed SacredGeoCore receipts regenerate byte for byte.",
+    "dimension": "reproducibility",
+    "argv": ["python3", "-m", "smc", "verify"]
+  },
+  "atom-trail": {
+    "repository": "https://github.com/ryansctt1994-sudo/reson8-Labs",
+    "commit": "13570d31b9214e94766941248c042385c5952943",
+    "claim": "The pinned ATOM to SAIF test-evidence regression suite passes.",
+    "dimension": "correctness",
+    "argv": ["bun", "test", "packages/atom-trail/src/index.test.ts"]
+  }
+}
