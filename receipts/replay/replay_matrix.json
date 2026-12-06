@@ -1,4 +1,17 @@
 {
-  "schema_version": "replay-matrix/0.1",
-  "entries": []
+  "entries": [
+    {
+      "current_environment_hash": "sha256:1445eba733e64156caacb77fb7aa8f6c7b1558699f6483d3c137a2c2def53576",
+      "environment_drift_status": "ENVIRONMENT_MATCH",
+      "environment_match": true,
+      "original_commit": "7d62072a58ba9997da0fb4b3a9d7fec6876bb122",
+      "original_receipt_hash": "sha256:6cb1293d378db3f131530192957c78167b558ee4b7337b397a93c0bc5dbbcddd",
+      "output_path": "receipts/replay/replay_result_5dca2405-5915-4871-b349-4786a5819893.json",
+      "receipt_environment_hash": "sha256:1445eba733e64156caacb77fb7aa8f6c7b1558699f6483d3c137a2c2def53576",
+      "replay_id": "5dca2405-5915-4871-b349-4786a5819893",
+      "replay_result": "SUCCESS",
+      "replay_timestamp": "2026-12-06T09:40:50.061779Z"
+    }
+  ],
+  "schema_version": "replay-matrix/0.1"
 }
