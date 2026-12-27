@@ -1,7 +1,7 @@
 {
   "authority_effect": "NO_DIRECT_AUTHORITY",
   "claim": "lake build MathBuild returns PASS",
-  "created_at": "2026-12-06T09:40:46.516689Z",
+  "created_at": "2026-12-27T07:59:10.539030Z",
   "evidence": {
     "artifact_paths": [
       "MathBuild/IrrationalSqrt2.lean"
@@ -9,23 +9,23 @@
     "command": "lake build MathBuild",
     "kind": "build",
     "result": "PASS",
-    "timestamp": "2026-12-06T09:40:46.516711Z"
+    "timestamp": "2026-12-27T07:59:10.539052Z"
   },
   "expiration": null,
   "profile": "LEAN_BUILD",
   "provenance": {
-    "commit": "7d62072a58ba9997da0fb4b3a9d7fec6876bb122",
+    "commit": "12c7cc480f5185c439c4125d7e795a2a8a43a49b",
     "environment": {
       "container_hash": "UNPINNED_SAME_ENVIRONMENT_REPLAY",
       "lake_manifest_hash": "031d4d5a95ae66b27c47c59fc5391577543b06d238c945d26a345ab393e69b16",
       "lake_version": "Lake version 5.0.0-src+fd00994 (Lean version 4.31.0-rc1)",
       "lean_version": "Lean (version 4.31.0-rc1, x86_64-unknown-linux-gnu, commit fd009949156901e6cf15b6d9bf1122294b8e697a, Release)",
-      "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "os": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
       "python_version": "3.14.4",
       "toolchain": "leanprover/lean4:v4.31.0-rc1",
-      "uname": "Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux"
+      "uname": "Linux ip-10-0-130-66 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux"
     },
-    "environment_hash": "sha256:1445eba733e64156caacb77fb7aa8f6c7b1558699f6483d3c137a2c2def53576",
+    "environment_hash": "sha256:c6a6ac3d6dd516f2446e9b8e5e13f4f974210dd43873cfb5f8eecb0a7949b4b8",
     "issuer": "ryansctt1994-sudo",
     "lakefile_hash": "629882433cf801f49e0af3d8dee7a83fae5194f2c08ee7716d6c86848623ddf9",
     "mathlib_manifest_hash": "031d4d5a95ae66b27c47c59fc5391577543b06d238c945d26a345ab393e69b16",
@@ -33,12 +33,12 @@
     "signature": "UNSIGNED_REFERENCE_RECEIPT",
     "toolchain": "leanprover/lean4:v4.31.0-rc1"
   },
-  "receipt_id": "b9b552bf-2230-42b5-9c73-06303ae3d79c",
+  "receipt_id": "5ea1a11d-706c-49d9-92bf-1ac60d362e74",
   "receipt_type": "constitutional_receipt",
   "verification": {
     "method": "github_actions",
     "notes": "Reference receipt. Cryptographic signing not yet implemented.",
     "status": "PASS",
-    "workflow_run_url": "https://github.com/ryansctt1994-sudo/Math_Build1994/actions/runs/47634249891"
+    "workflow_run_url": "https://github.com/ryansctt1994-sudo/Math_Build1994/actions/runs/52078142489"
   }
 }

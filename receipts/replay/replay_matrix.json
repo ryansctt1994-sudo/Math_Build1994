@@ -11,6 +11,18 @@
       "replay_id": "5dca2405-5915-4871-b349-4786a5819893",
       "replay_result": "SUCCESS",
       "replay_timestamp": "2026-12-06T09:40:50.061779Z"
+    },
+    {
+      "current_environment_hash": "sha256:c6a6ac3d6dd516f2446e9b8e5e13f4f974210dd43873cfb5f8eecb0a7949b4b8",
+      "environment_drift_status": "ENVIRONMENT_MATCH",
+      "environment_match": true,
+      "original_commit": "12c7cc480f5185c439c4125d7e795a2a8a43a49b",
+      "original_receipt_hash": "sha256:23937baf610693663bbf18930672328d78ccfc4faaf81676257cc12ea609938b",
+      "output_path": "receipts/replay/replay_result_173d4909-da96-4da1-977a-1cec96e49001.json",
+      "receipt_environment_hash": "sha256:c6a6ac3d6dd516f2446e9b8e5e13f4f974210dd43873cfb5f8eecb0a7949b4b8",
+      "replay_id": "173d4909-da96-4da1-977a-1cec96e49001",
+      "replay_result": "SUCCESS",
+      "replay_timestamp": "2026-12-27T07:59:14.156694Z"
     }
   ],
   "schema_version": "replay-matrix/0.1"
